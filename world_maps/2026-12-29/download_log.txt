@@ -22,3 +22,12 @@ Downloaded [ India_IMD ]: 20261229_India_IMD_00UTC.jpg
 Downloaded [ India_IMD ]: 20261229_India_IMD_12UTC.jpg 
 Downloaded [ France_Analysis ]: 20261229_1035_France_Surface_Analysis.gif 
 Total downloaded: 17 
+Start: 2026-12-29 10:40:48 
+Downloaded [ Taiwan_CWA ]: 20261229_1040_Taiwan_CWA_Surface.pdf 
+Skipped / Error [ Australia_BOM ]: 20261229_1040_Australia_BOM_MSLP.gif ( HTTP 404 )
+Skipped / Error [ NewZealand_MetService ]: 20261229_1040_NewZealand_SWPacific_Analysis.gif ( Connection error )
+Skipped / Error [ UK_MetOffice ]: 20261229_1040_UK_MetOffice_Surface_Analysis.png ( HTTP 404 )
+Downloaded [ France_Analysis ]: 20261229_1040_France_Surface_Analysis.gif 
+Skipped / Error [ Brazil_CHM ]: 20261229_Brazil_CHM_00UTC.png ( HTTP 403 )
+Skipped / Error [ Brazil_CHM ]: 20261229_Brazil_CHM_12UTC.png ( HTTP 403 )
+Total downloaded: 2 
