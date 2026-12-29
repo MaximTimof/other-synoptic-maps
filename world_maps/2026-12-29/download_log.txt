@@ -1,0 +1,7 @@
+Start: 2026-12-29 10:45:10 
+Downloaded [ Taiwan_CWA ]: 20261229_1045_Taiwan_CWA_Surface.pdf 
+Downloaded [ France_Analysis ]: 20261229_1045_France_Surface_Analysis.gif 
+Downloaded [ UK_MetOffice ]: 20261229_1045_UK_MetOffice_Surface_Analysis.png 
+Skipped / Error [ India_IMD ]: 20261229_India_IMD_00UTC.jpg ( Connection error )
+Skipped / Error [ India_IMD ]: 20261229_India_IMD_12UTC.jpg ( Connection error )
+Total downloaded: 3 
