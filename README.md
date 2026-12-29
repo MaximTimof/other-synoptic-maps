@@ -1,7 +1,7 @@
 ```markdown
 # World Maps — загрузчик синоптических карт
 
-> ⚠️ **Любительский студенческий проект.** Код написан для учебных/личных целей, без гарантий, без какой-либо ответственности автора. Используйте на свой страх и риск.
+Любительский студенческий проект. Код написан для учебных/личных целей, без гарантий, без какой-либо ответственности автора. Используйте на свой страх и риск.
 
 ---
 
@@ -84,21 +84,7 @@ world_maps/
 
 Имена файлов содержат дату/время запуска (UTC) — так удобно сортировать и отличать запуски.
 
----
 
-## Лог
-
-`world_maps/<дата>/download_log.txt` — построчный текстовый лог:
-
-```
-Start: 2026-12-29 14:05:11
-Downloaded [ Taiwan_CWA ]: 20261229_1405_Taiwan_CWA_Surface.pdf
-Downloaded [ France_Analysis ]: 20261229_1405_France_Surface_Analysis.gif
-Skipped / Error [ UK_MetOffice ]: 20261229_1405_UK_MetOffice_Surface_Analysis.png ( HTTP 404 )
-Total downloaded: 3
-```
-
----
 
 ## Известные ограничения (честно)
 
@@ -110,39 +96,6 @@ Total downloaded: 3
 - **Не соблюдаются `robots.txt` и лицензии сайтов.** Карты — собственность метеослужб; используйте только для личного просмотра/учёбы, не для перепубликации.
 - **Никаких гарантий.** Автор не отвечает за блокировки, ошибки, пропущенные карты и последствия использования.
 
----
-
-## Автоматизация (по желанию)
-
-**Linux/macOS (cron):**
-
-```cron
-0 6 * * * cd /path/to/project && Rscript library\(httr\).txt >> world_maps/cron.log 2>&1
-```
-
-**Windows:** Планировщик задач → `Rscript.exe "C:\path\library(httr).txt"`.
-
-**GitHub Actions** (пример):
-
-```yaml
-name: Download world maps
-on:
-  schedule:
-    - cron: "0 6 * * *"
-  workflow_dispatch:
-jobs:
-  fetch:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: r-lib/actions/setup-r@v2
-      - run: Rscript -e 'install.packages("httr")'
-      - run: Rscript 'library(httr).txt'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: world-maps
-          path: world_maps/
-```
 
 ---
 
