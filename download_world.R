@@ -6,7 +6,6 @@ now_utc <- as.POSIXct(format(Sys.time(), tz = "UTC"), tz = "UTC")
 date_folder <- format(now_utc, "%Y-%m-%d")
 date_tag <- format(now_utc, "%Y%m%d")
 time_tag <- format(now_utc, "%Y%m%d_%H%M")
-yymmdd <- format(now_utc, "%y%m%d")
 
 base_dir <- file.path("world_maps", date_folder)
 dir.create(base_dir, recursive = TRUE, showWarnings = FALSE)
@@ -14,45 +13,34 @@ dir.create(base_dir, recursive = TRUE, showWarnings = FALSE)
 log_file <- file.path(base_dir, "download_log.txt")
 cat("Start:", format(now_utc, "%Y-%m-%d %H:%M:%S"), "\n", file = log_file, append = TRUE)
 
-# Собираем чистые URL по частям
-cwa_url <- paste0("https://", "www.", "cwa.gov.tw/Data/fcst_img/SFC01.pdf")
-bom_url <- paste0("http://", "reg.", "bom.gov.au/fwo/IDY00030.gif")
-nz_url  <- paste0("https://", "www.", "https://metservice.com")
-uk_url  <- paste0("https://", "www.", "weathercharts.org/noaa-ukmo/ppva.png")
-fr_url  <- paste0("https://", "meteocentre.", "com/analysis/local/fr.gif")
-br_base <- paste0("https://", "www.", "marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/cartas-sinoticas/")
+countries <- character(0)
+filenames <- character(0)
+urls <- character(0)
 
-countries <- c(
-  "Taiwan_CWA",
-  "Australia_BOM",
-  "NewZealand_MetService",
-  "UK_MetOffice",
-  "France_Analysis",
-  "Brazil_CHM",
-  "Brazil_CHM"
-)
+# 1. Тайвань (CWA — приземный синоптический анализ Восточной Азии)
+countries <- c(countries, "Taiwan_CWA")
+filenames <- c(filenames, paste0(time_tag, "_Taiwan_CWA_Surface.pdf"))
+urls <- c(urls, paste0("https://", "www.", "cwa.gov.tw/Data/fcst_img/SFC01.pdf"))
 
-filenames <- c(
-  paste0(time_tag, "_Taiwan_CWA_Surface.pdf"),
-  paste0(time_tag, "_Australia_BOM_MSLP.gif"),
-  paste0(time_tag, "_NewZealand_SWPacific_Analysis.gif"),
-  paste0(time_tag, "_UK_MetOffice_Surface_Analysis.png"),
-  paste0(time_tag, "_France_Surface_Analysis.gif"),
-  paste0(date_tag, "_Brazil_CHM_00UTC.png"),
-  paste0(date_tag, "_Brazil_CHM_12UTC.png")
-)
+# 2. Франция (приземный синоптический анализ с фронтами и изобарами)
+countries <- c(countries, "France_Analysis")
+filenames <- c(filenames, paste0(time_tag, "_France_Surface_Analysis.gif"))
+urls <- c(urls, paste0("https://", "meteocentre.", "com/analysis/local/fr.gif"))
 
-urls <- c(
-  cwa_url,
-  bom_url,
-  nz_url,
-  uk_url,
-  fr_url,
-  paste0(br_base, "c", yymmdd, "00.png"),
-  paste0(br_base, "c", yymmdd, "12.png")
-)
+# 3. Великобритания (UK Met Office — только полноразмерный приземный анализ ppva.png)
+uk_page <- paste0("https://", "www.", "weathercharts.org/ukmomslp.htm")
+uk_resp <- tryCatch(GET(uk_page, user_agent(ua), timeout(20)), error = function(e) NULL)
+if (!is.null(uk_resp) && status_code(uk_resp) == 200) {
+  uk_html <- content(uk_resp, as = "text", encoding = "UTF-8")
+  uk_imgs <- unique(regmatches(uk_html, gregexpr('https?://[^"]+/ppva\\.png', uk_html))[[1]])
+  if (length(uk_imgs) > 0) {
+    countries <- c(countries, "UK_MetOffice")
+    filenames <- c(filenames, paste0(time_tag, "_UK_MetOffice_Surface_Analysis.png"))
+    urls <- c(urls, uk_imgs[1])
+  }
+}
 
-# Индия (IMD RSMC New Delhi — 00 UTC и 12 UTC)
+# 4. Индия (IMD RSMC New Delhi — приземный анализ за 00 UTC и 12 UTC)
 imd_pages <- c(
   paste0("https://", "rsmcnewdelhi.", "imd.gov.in/surface_chart00.php"),
   paste0("https://", "rsmcnewdelhi.", "imd.gov.in/surface_chart12.php")
@@ -82,21 +70,8 @@ for (i in seq_along(urls)) {
   
   if (file.exists(dest) && file.size(dest) > 0) next
   
-  # Для Бразилии добавляем заголовок Referer на случай защиты от хотлинкинга
-  ref_hdr <- if (countries[i] == "Brazil_CHM") {
-    paste0("https://", "www.", "marinha.mil.br/chm/dados-do-smm-cartas-sinoticas/cartas-sinoticas")
-  } else {
-    ""
-  }
-  
   res <- tryCatch(
-    GET(
-      urls[i],
-      user_agent(ua),
-      add_headers(Referer = ref_hdr),
-      write_disk(dest, overwrite = TRUE),
-      timeout(30)
-    ),
+    GET(urls[i], user_agent(ua), write_disk(dest, overwrite = TRUE), timeout(30)),
     error = function(e) NULL
   )
   
@@ -113,4 +88,3 @@ for (i in seq_along(urls)) {
 
 cat("Total downloaded:", downloaded, "\n", file = log_file, append = TRUE)
 print(paste("Скачано карт:", downloaded))
-
