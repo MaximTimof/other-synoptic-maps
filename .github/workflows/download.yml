@@ -1,0 +1,39 @@
+name: Download World Surface Maps
+
+on:
+  schedule:
+    - cron: '30 4,16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download-maps:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install httr package
+        run: Rscript -e 'install.packages("httr")'
+
+      - name: Run download script
+        run: Rscript download_world.R
+
+      - name: Commit and push maps
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add world_maps/
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "Update world surface maps"
+            git pull --rebase origin main
+            git push
+          fi
