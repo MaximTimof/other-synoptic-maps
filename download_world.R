@@ -71,10 +71,16 @@ for (i in seq_along(urls)) {
   if (file.exists(dest) && file.size(dest) > 0) next
   
   res <- tryCatch(
-    GET(urls[i], user_agent(ua), write_disk(dest, overwrite = TRUE), timeout(30)),
+    GET(
+      urls[i],
+      user_agent(ua),
+      config(ssl_verifypeer = FALSE),
+      write_disk(dest, overwrite = TRUE),
+      timeout(30)
+    ),
     error = function(e) NULL
   )
-  
+
   if (!is.null(res) && status_code(res) == 200 && file.size(dest) > 0) {
     downloaded <- downloaded + 1
     cat("Downloaded [", countries[i], "]:", filenames[i], "\n", file = log_file, append = TRUE)
