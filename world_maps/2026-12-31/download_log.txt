@@ -1,0 +1,7 @@
+Start: 2026-12-31 12:36:40 
+Downloaded [ Taiwan_CWA ]: 20261231_1236_Taiwan_CWA_Surface.pdf 
+Downloaded [ France_Analysis ]: 20261231_1236_France_Surface_Analysis.gif 
+Downloaded [ UK_MetOffice ]: 20261231_1236_UK_MetOffice_Surface_Analysis.png 
+Downloaded [ India_IMD ]: 20261231_India_IMD_00UTC.jpg 
+Downloaded [ India_IMD ]: 20261231_India_IMD_12UTC.jpg 
+Total downloaded: 5 
