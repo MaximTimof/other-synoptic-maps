@@ -1,0 +1,7 @@
+Start: 2027-01-02 11:40:39 
+Downloaded [ Taiwan_CWA ]: 20270102_1140_Taiwan_CWA_Surface.pdf 
+Downloaded [ France_Analysis ]: 20270102_1140_France_Surface_Analysis.gif 
+Downloaded [ UK_MetOffice ]: 20270102_1140_UK_MetOffice_Surface_Analysis.png 
+Downloaded [ India_IMD ]: 20270102_India_IMD_00UTC.jpg 
+Downloaded [ India_IMD ]: 20270102_India_IMD_12UTC.jpg 
+Total downloaded: 5 
